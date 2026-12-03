@@ -691,6 +691,7 @@ public class OrganisaatioBusinessServiceImpl implements OrganisaatioBusinessServ
             // osoittamaan varmasti samaan monikieliseen tekstiin
             orgEntity.setNimi(nimiEntity.getNimi());
             orgEntity.setNimihaku(OrganisaatioNimiUtil.createNimihaku(orgEntity.getNimi()));
+            setPaivittajaData(orgEntity);
             organisaatioRepository.save(orgEntity);
         }
 
@@ -730,6 +731,7 @@ public class OrganisaatioBusinessServiceImpl implements OrganisaatioBusinessServ
         if (isUpdatedNameTheCurrentName) {
             log.info("Updated nimi is the current organization nimi; updating nimihaku");
             orgEntity.setNimihaku(OrganisaatioNimiUtil.createNimihaku(orgEntity.getNimi()));
+            setPaivittajaData(orgEntity);
             organisaatioRepository.save(orgEntity);
         }
         // Palautetaan päivitetty nini

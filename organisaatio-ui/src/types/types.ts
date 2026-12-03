@@ -213,7 +213,7 @@ export type OrganisaatioNimiJaOid = {
     nimi: Nimi;
 };
 export type OrganisaatioPaivittaja = {
-    paivitysPvm?: LocalDate;
+    paivitysPvm?: string;
     etuNimet?: string;
     sukuNimi?: string;
 };
