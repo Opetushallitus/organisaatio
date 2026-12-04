@@ -1,5 +1,7 @@
 package fi.vm.sade.organisaatio.dto.v4;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 import java.util.Date;
 
 public class OrganisaatioPaivittajaDTO {
@@ -16,6 +18,7 @@ public class OrganisaatioPaivittajaDTO {
         this.paivittaja = paivittaja;
     }
 
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ssXXX", timezone = "UTC")
     public Date getPaivitysPvm() {
         return paivitysPvm;
     }
