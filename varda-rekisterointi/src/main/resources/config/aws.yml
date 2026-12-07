@@ -1,7 +1,6 @@
 logging.config: classpath:/config/logback.xml
 server.port: 8080
 server.servlet.session.timeout: 1h
-server.servlet.session.cookie:
 server.servlet.session.cookie.domain: ${host_oppija}
 server.servlet.session.cookie.secure: true
 server.servlet.session.cookie.max-age: 1h
