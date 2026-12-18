@@ -46,7 +46,7 @@ export default function () {
             port: 3000,
             proxy: [
                 {
-                    target: 'http://localhost:8081',
+                    target: 'http://localhost:18081',
                     context: [
                         '/varda-rekisterointi/api',
                         '/varda-rekisterointi/hakija/login',

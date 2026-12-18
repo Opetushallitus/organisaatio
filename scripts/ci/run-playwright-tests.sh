@@ -22,7 +22,7 @@ function main {
 
 function start_mock_api {
   cd "${repo}/mock-api" && pnpm run mock-api &
-  wait_for_port 9000
+  wait_for_port 9001
 }
 
 function start_uis {
@@ -46,10 +46,10 @@ function start_servers {
     -Dspring.config.location=classpath:application.properties,classpath:application-test-envs.properties \
     -Dspring.profiles.active=dev \
     -Dspring.flyway.enabled=true \
-    -Durl-virkailija=http://localhost:9000 \
-    -Dhost.virkailija=localhost:9000 \
-    -Durl-ytj=http://localhost:9000/ytj \
-    -Durl-oidservice=http://localhost:9000/oidservice \
+    -Durl-virkailija=http://localhost:9001 \
+    -Dhost.virkailija=localhost:9001 \
+    -Durl-ytj=http://localhost:9001/ytj \
+    -Durl-oidservice=http://localhost:9001/oidservice \
     -Dcas.service.organisaatio-service=http://localhost:8080/organisaatio-service-not-available \
     organisaatio-service/target/organisaatio-service.jar &
 
@@ -70,7 +70,7 @@ function start_servers {
         -Dvarda-rekisterointi.service.password=$SERVICE_PASSWORD
         -Dvarda-rekisterointi.palvelukayttaja.client-id=dummy
         -Dvarda-rekisterointi.palvelukayttaja.client-secret=dummy
-        -Dotuva.jwt.issuer-uri=http://localhost:9000
+        -Dotuva.jwt.issuer-uri=http://localhost:9001
         -Dvarda-rekisterointi.valtuudet.api-key=$VALTUUDET_API_KEY
         -Dvarda-rekisterointi.valtuudet.client-id=$VALTUUDET_CLIENT_ID
         -Dvarda-rekisterointi.valtuudet.oauth-password=$VALTUUDET_OAUTH_PASSWORD
@@ -83,7 +83,7 @@ function start_servers {
         -Dvarda-rekisterointi.service.password=$SERVICE_PASSWORD
         -Dvarda-rekisterointi.palvelukayttaja.client-id=dummy
         -Dvarda-rekisterointi.palvelukayttaja.client-secret=dummy
-        -Dotuva.jwt.issuer-uri=http://localhost:9000
+        -Dotuva.jwt.issuer-uri=http://localhost:9001
         -Dvarda-rekisterointi.valtuudet.api-key=$VALTUUDET_API_KEY
         -Dvarda-rekisterointi.valtuudet.client-id=$VALTUUDET_CLIENT_ID
         -Dvarda-rekisterointi.valtuudet.oauth-password=$VALTUUDET_OAUTH_PASSWORD
@@ -91,7 +91,7 @@ function start_servers {
   fi
 
   wait_for_port 8080
-  wait_for_port 8081
+  wait_for_port 18081
 }
 
 function install_pnpm_dependencies {
