@@ -21,6 +21,7 @@
     "devDependencies": {
         "@axe-core/playwright": "4.12.1",
         "@playwright/test": "1.61.1",
+        "@types/node": "24.13.6",
         "@types/react": "19.2.17",
         "@types/react-dom": "19.2.3",
         "copy-webpack-plugin": "14.0.0",

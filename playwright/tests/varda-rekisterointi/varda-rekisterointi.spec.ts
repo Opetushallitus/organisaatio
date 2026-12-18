@@ -8,7 +8,7 @@ async function useVardaMockApi(page: Page) {
     delete headers.host;
 
     const response = await page.request.fetch(
-      `http://localhost:9000${url.pathname}${url.search}`,
+      `http://localhost:9001${url.pathname}${url.search}`,
       {
         method: request.method(),
         headers,
