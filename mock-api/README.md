@@ -1,8 +1,8 @@
 # Mock API for local development and Travis builds
 Start the mock API by running:
 ```
-> npm install
-> npm run mock-api
+> pnpm ci
+> pnpm run mock-api
 ```
 
 Mock API is implemented using https://www.npmjs.com/package/connect-api-mocker

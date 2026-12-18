@@ -14,15 +14,16 @@ RUN source "$NVM_DIR/nvm.sh" --no-use \
   && nvm install
 
 COPY varda-rekisterointi/package.json .
-COPY varda-rekisterointi/package-lock.json .
+COPY varda-rekisterointi/pnpm-lock.yaml .
 RUN source "$NVM_DIR/nvm.sh" --no-use \
     && nvm use \
-    && npm ci
+    && corepack enable pnpm \
+  && pnpm ci
 
 COPY varda-rekisterointi/ ./
 RUN source "$NVM_DIR/nvm.sh" --no-use \
     && nvm use \
-    && npm run build
+    && pnpm run build
 RUN mvn clean package -s codebuild-mvn-settings.xml -DskipTests
 
 FROM amazoncorretto:21@sha256:fe9b50d12d33a499fb382d47370017a8dee73a2ab80ea6d5aa9a30ee72c82caa
