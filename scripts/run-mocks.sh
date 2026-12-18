@@ -9,10 +9,11 @@ function main {
 
   cd "$repo"
   nvm use || nvm install -b && nvm use
+  corepack enable pnpm
 
   cd "$repo/mock-api"
-  npm ci
-  npm run mock-api
+  pnpm ci
+  pnpm run mock-api
 }
 
 main "$@"

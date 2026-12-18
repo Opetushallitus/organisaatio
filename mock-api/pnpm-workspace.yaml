@@ -1,0 +1,6 @@
+saveExact: true
+engineStrict: true
+ignoreScripts: true
+
+allowBuilds:
+  es5-ext: true

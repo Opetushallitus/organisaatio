@@ -10,7 +10,7 @@ function require_command {
 
 require_command tmux
 require_command mvn
-require_command npm
+require_command pnpm
 require_command aws
 
 session="rekisterointi"
@@ -26,7 +26,7 @@ tmux send-keys "./start-local-backend.sh" C-m
 
 tmux select-pane -t 0
 echo "starting frontend"
-tmux send-keys "cd rekisterointi-ui && npm run build:watch" C-m
+tmux send-keys "cd rekisterointi-ui && pnpm run build:watch" C-m
 
 tmux splitw -v
 echo "starting mock-api"

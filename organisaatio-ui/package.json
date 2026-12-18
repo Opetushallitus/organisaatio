@@ -1,4 +1,5 @@
 {
+    "packageManager": "pnpm@12.29.0",
     "homepage": "/organisaatio-service",
     "version": "0.1.0",
     "private": true,
@@ -61,11 +62,11 @@
         "webpack-dev-server": "6.0.0"
     },
     "scripts": {
-        "start": "NODE_ENV=development npx webpack serve",
-        "build": "GENERATE_SOURCEMAP=false NODE_ENV=production npx webpack --mode production",
+        "start": "NODE_ENV=development pnpm exec webpack serve",
+        "build": "GENERATE_SOURCEMAP=false NODE_ENV=production pnpm exec webpack --mode production",
         "test": "node --import tsx --test './src/**/*.test.ts'",
         "lint": "eslint -c eslint.config.mjs",
-        "audit": "npm audit --only=prod --audit-level=critical"
+        "audit": "pnpm audit --prod --audit-level=critical"
     },
     "proxy": "http://localhost:8080",
     "browserslist": {
