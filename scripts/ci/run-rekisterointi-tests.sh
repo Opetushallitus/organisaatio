@@ -18,7 +18,7 @@ function main {
 
 function start_mock_api {
   cd "${repo}/mock-api" && npm run mock-api &
-  wait_for_port 9000
+  wait_for_port 9001
 }
 
 function start_server {
@@ -36,8 +36,8 @@ function start_server {
 
   java -jar \
     -Dspring.profiles.active=dev \
-    -Dvirkailija.override=http://localhost:9000 \
-    -Dotuva.jwt.issuer-uri=http://localhost:9000 \
+    -Dvirkailija.override=http://localhost:9001 \
+    -Dotuva.jwt.issuer-uri=http://localhost:9001 \
     target/rekisterointi.jar &
   wait_for_port 3000
 }
