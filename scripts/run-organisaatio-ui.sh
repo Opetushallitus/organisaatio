@@ -12,7 +12,7 @@ function main {
   corepack enable pnpm
 
   cd "$repo/organisaatio-ui"
-  pnpm ci --force
+  pnpm ci
   pnpm start
 }
 

@@ -15,6 +15,7 @@ RUN source "$NVM_DIR/nvm.sh" --no-use \
 
 COPY varda-rekisterointi/package.json .
 COPY varda-rekisterointi/pnpm-lock.yaml .
+COPY varda-rekisterointi/pnpm-workspace.yaml .
 RUN source "$NVM_DIR/nvm.sh" --no-use \
     && nvm use \
     && corepack enable pnpm \

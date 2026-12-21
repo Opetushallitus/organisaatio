@@ -10,7 +10,8 @@ function require_command {
 
 require_command tmux
 require_command mvn
-require_command pnpm
+require_command corepack
+corepack enable pnpm
 require_command aws
 
 session="rekisterointi"
