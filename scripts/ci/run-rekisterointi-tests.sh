@@ -6,18 +6,18 @@ source "${repo}/scripts/lib/common-functions.sh"
 
 function main {
   init_nodejs
-  install_npm_dependencies
+  install_pnpm_dependencies
 
   start_mock_api
   start_server
 
   cd "${repo}/rekisterointi/rekisterointi-ui"
-  npx playwright install --with-deps
-  HEADLESS=true npm run playwright:test
+  pnpm exec playwright install --with-deps
+  HEADLESS=true pnpm run playwright:test
 }
 
 function start_mock_api {
-  cd "${repo}/mock-api" && npm run mock-api &
+  cd "${repo}/mock-api" && pnpm run mock-api &
   wait_for_port 9001
 }
 
@@ -25,7 +25,7 @@ function start_server {
   select_java_version "21"
 
   cd "${repo}/rekisterointi/rekisterointi-ui"
-  npm run build
+  pnpm run build
   cd "${repo}/rekisterointi"
 
   if is_running_on_codebuild; then
@@ -42,11 +42,11 @@ function start_server {
   wait_for_port 3000
 }
 
-function install_npm_dependencies {
+function install_pnpm_dependencies {
   for bom_dir in "${repo}/rekisterointi/rekisterointi-ui" \
                  "${repo}/mock-api"; do
     cd ${bom_dir}
-    npm_ci_if_needed
+    pnpm_ci_if_needed
   done
 }
 

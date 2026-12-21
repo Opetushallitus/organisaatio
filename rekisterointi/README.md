@@ -19,5 +19,5 @@ Paikallisessa kehityksessä `cas-oppija` ohitetaan ja sisään kirjaudutaan basi
 Sovelluksen testit on toteutettu Playwrightillä hakemistoon `rekisterointi-ui/playwright`. Sovelluksen ollessa käynnissä ajo tapahtuu seuraavalla komennolla:
 
 ```
-npm run playwright:test
+pnpm run playwright:test
 ```

@@ -8,7 +8,7 @@ trap cleanup EXIT
 
 function main {
   init_nodejs
-  install_npm_dependencies
+  install_pnpm_dependencies
 
   start_database
   start_mock_api
@@ -16,18 +16,18 @@ function main {
   start_servers
 
   cd "${repo}/playwright"
-  npx playwright install --with-deps
-  npm run "$1"
+  pnpm exec playwright install --with-deps
+  pnpm run "$1"
 }
 
 function start_mock_api {
-  cd "${repo}/mock-api" && npm run mock-api &
+  cd "${repo}/mock-api" && pnpm run mock-api &
   wait_for_port 9001
 }
 
 function start_uis {
-  cd "${repo}/organisaatio-ui" && npm run start &
-  cd "${repo}/varda-rekisterointi" && npm run start &
+  cd "${repo}/organisaatio-ui" && pnpm run start &
+  cd "${repo}/varda-rekisterointi" && pnpm run start &
   wait_for_port 3003
   wait_for_port 3000
 }
@@ -94,13 +94,13 @@ function start_servers {
   wait_for_port 18081
 }
 
-function install_npm_dependencies {
+function install_pnpm_dependencies {
   for bom_dir in "${repo}/playwright" \
                  "${repo}/organisaatio-ui" \
                  "${repo}/varda-rekisterointi" \
                  "${repo}/mock-api"; do
     cd ${bom_dir}
-    npm_ci_if_needed
+    pnpm_ci_if_needed
   done
 }
 
