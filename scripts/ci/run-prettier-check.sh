@@ -8,8 +8,8 @@ function main {
   init_nodejs
 
   cd "${repo}/infra"
-  npm_ci_if_needed
-  npx prettier . --check
+  pnpm_ci_if_needed
+  pnpm exec prettier . --check
 }
 
 main "$@"

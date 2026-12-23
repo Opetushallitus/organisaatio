@@ -20,7 +20,7 @@ function main {
       -Dvarda-rekisterointi.service.password=$SERVICE_PASSWORD
       -Dvarda-rekisterointi.palvelukayttaja.client-id=dummy
       -Dvarda-rekisterointi.palvelukayttaja.client-secret=dummy
-      -Dotuva.jwt.issuer-uri=http://localhost:9000
+      -Dotuva.jwt.issuer-uri=http://localhost:9001
       -Dvarda-rekisterointi.valtuudet.api-key=$VALTUUDET_API_KEY
       -Dvarda-rekisterointi.valtuudet.client-id=$VALTUUDET_CLIENT_ID
       -Dvarda-rekisterointi.valtuudet.oauth-password=$VALTUUDET_OAUTH_PASSWORD

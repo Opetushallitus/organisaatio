@@ -1,6 +1,6 @@
 server:
   forward-headers-strategy: native
-  port: 8081
+  port: 18081
   servlet:
     context-path: /varda-rekisterointi
     session:

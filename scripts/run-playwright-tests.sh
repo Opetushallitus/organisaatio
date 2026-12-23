@@ -8,11 +8,12 @@ function main {
 
   cd "$repo"
   nvm use || nvm install -b && nvm use
+  corepack enable pnpm
 
   cd "$repo/playwright"
-  npm ci
-  npx playwright install --with-deps
-  npx playwright test "$@"
+  pnpm ci
+  pnpm exec playwright install --with-deps
+  pnpm exec playwright test "$@"
 }
 
 main "$@"

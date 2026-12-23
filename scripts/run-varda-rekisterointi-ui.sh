@@ -9,10 +9,11 @@ function main {
 
   cd "$repo"
   nvm use || nvm install -b && nvm use
+  corepack enable pnpm
 
   cd "${repo}/varda-rekisterointi"
-  npm_ci_if_needed
-  npm start
+  pnpm_ci_if_needed
+  pnpm start
 }
 
 main "$@"
