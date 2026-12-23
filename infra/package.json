@@ -7,7 +7,7 @@
     "aws-cdk": "2.1151.0",
     "aws-cdk-lib": "2.279.0",
     "constructs": "10.6.0",
-    "prettier": "3.9.4",
+    "prettier": "3.9.10",
     "ts-node": "10.9.2",
     "typescript": "6.0.3"
   }
