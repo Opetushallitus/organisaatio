@@ -18,13 +18,14 @@ COPY rekisterointi/ ./
 WORKDIR /app/rekisterointi-ui
 RUN source "$NVM_DIR/nvm.sh" --no-use \
     && nvm use \
-    && npm ci \
-    && npm run build
+    && corepack enable pnpm \
+  && pnpm ci \
+    && pnpm run build
 
 WORKDIR /app
 RUN mvn clean package -s codebuild-mvn-settings.xml -DskipTests
 
-FROM amazoncorretto:21@sha256:fe9b50d12d33a499fb382d47370017a8dee73a2ab80ea6d5aa9a30ee72c82caa
+FROM amazoncorretto:21@sha256:8f4c6f07eb3e83f9969f04b686411b31b645c07c4bc15fa420b3e10996cad45b
 WORKDIR /app
 
 COPY --from=build /app/target/rekisterointi.jar rekisterointi.jar

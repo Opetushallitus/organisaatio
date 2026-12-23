@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import CopyWebpackPlugin from 'copy-webpack-plugin';
+import MinimizerPlugin from 'minimizer-webpack-plugin';
 
 import common from './webpack.common.js';
 
@@ -26,6 +27,13 @@ export default {
         }),
     ],
     optimization: {
+        // Webpack 5.114.2's default minifier breaks the Markdown tokenizer on /jotpa.
+        minimizer: [
+            new MinimizerPlugin({
+                minify: MinimizerPlugin.terserMinify,
+                minimizerOptions: { compress: { passes: 2 } },
+            }),
+        ],
         splitChunks: {
             cacheGroups: {
                 vendor: {
