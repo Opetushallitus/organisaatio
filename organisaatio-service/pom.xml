@@ -13,7 +13,8 @@
     <artifactId>organisaatio-service</artifactId>
     <packaging>jar</packaging>
     <properties>
-        <querydslVersion>5.6.1</querydslVersion>
+        <querydslJpaVersion>7.8.2</querydslJpaVersion>
+        <querydslAptVersion>7.8</querydslAptVersion>
     </properties>
 
     <dependencies>
@@ -117,13 +118,13 @@
         <dependency>
             <groupId>org.bouncycastle</groupId>
             <artifactId>bcprov-jdk18on</artifactId>
-            <version>1.85</version>
+            <version>1.85.2</version>
         </dependency>
 
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <version>42.7.14</version>
+            <version>42.7.15</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>
@@ -139,7 +140,7 @@
         <dependency>
             <groupId>org.modelmapper</groupId>
             <artifactId>modelmapper</artifactId>
-            <version>3.2.6</version>
+            <version>3.2.8</version>
         </dependency>
         <dependency>
             <groupId>org.flywaydb</groupId>
@@ -167,7 +168,7 @@
         <dependency>
             <groupId>software.amazon.awssdk.crt</groupId>
             <artifactId>aws-crt</artifactId>
-            <version>0.46.1</version>
+            <version>0.50.3</version>
         </dependency>
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
@@ -192,15 +193,7 @@
         <dependency>
             <groupId>io.github.openfeign.querydsl</groupId>
             <artifactId>querydsl-jpa</artifactId>
-            <classifier>jakarta</classifier>
-            <version>${querydslVersion}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.github.openfeign.querydsl</groupId>
-            <artifactId>querydsl-apt</artifactId>
-            <classifier>jakarta</classifier>
-            <version>${querydslVersion}</version>
-            <scope>provided</scope>
+            <version>${querydslJpaVersion}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.poi</groupId>
@@ -236,7 +229,7 @@
         <dependency>
             <groupId>org.wiremock.integrations</groupId>
             <artifactId>wiremock-spring-boot</artifactId>
-            <version>4.2.1</version>
+            <version>4.2.3</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -254,6 +247,24 @@
         </resources>
 
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>io.github.openfeign.querydsl</groupId>
+                            <artifactId>querydsl-apt</artifactId>
+                            <version>${querydslAptVersion}</version>
+                            <classifier>jpa</classifier>
+                        </path>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
