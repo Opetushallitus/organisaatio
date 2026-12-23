@@ -2,6 +2,7 @@ import { defineConfig } from 'eslint/config';
 import eslint from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import react from 'eslint-plugin-react';
+import reactPackage from 'react/package.json' with { type: 'json' };
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 
@@ -14,7 +15,7 @@ export default defineConfig([
     {
         settings: {
             react: {
-                version: 'detect',
+                version: reactPackage.version,
             },
         },
 
