@@ -23,7 +23,7 @@ import com.querydsl.core.types.dsl.BooleanExpression;
 import com.querydsl.core.types.dsl.Expressions;
 import com.querydsl.core.types.dsl.StringPath;
 import com.querydsl.jpa.JPAExpressions;
-import com.querydsl.jpa.JPQLQuery;
+import com.querydsl.jpa.JPQLSubQuery;
 import com.querydsl.jpa.impl.JPAQuery;
 import fi.vm.sade.organisaatio.api.model.types.OrganisaatioTyyppi;
 import fi.vm.sade.organisaatio.business.exception.OrganisaatioCrudException;
@@ -811,7 +811,7 @@ public class OrganisaatioRepositoryImpl extends AbstractRepository implements Or
 
         QOrganisaatio qOrganisaatiotyyppiSub = new QOrganisaatio("organisaatiotyyppiSub");
         StringPath qTyyppi = Expressions.stringPath("tyyppi");
-        JPQLQuery<Organisaatio> organisaatiotyyppiQuery = JPAExpressions.selectFrom(qOrganisaatiotyyppiSub)
+        JPQLSubQuery<Organisaatio> organisaatiotyyppiQuery = JPAExpressions.selectFrom(qOrganisaatiotyyppiSub)
                 .join(qOrganisaatiotyyppiSub.tyypit, qTyyppi).where(qTyyppi.eq("Ryhma"));
 
         JPAQuery<Organisaatio> query = jpa().from(qOrganisaatio).select(qOrganisaatio)
@@ -822,7 +822,7 @@ public class OrganisaatioRepositoryImpl extends AbstractRepository implements Or
         Optional.ofNullable(criteria.getQ()).ifPresent(q -> {
             QMonikielinenTeksti qNimiHaku = new QMonikielinenTeksti("nimiHaku");
             StringPath qNimiArvo = Expressions.stringPath("nimiArvo");
-            JPQLQuery<MonikielinenTeksti> subquery = JPAExpressions.select(qNimiHaku)
+            JPQLSubQuery<MonikielinenTeksti> subquery = JPAExpressions.select(qNimiHaku)
                     .from(qNimiHaku)
                     .join(qNimiHaku.values, qNimiArvo)
                     .where(qNimiArvo.containsIgnoreCase(q));
@@ -840,7 +840,7 @@ public class OrganisaatioRepositoryImpl extends AbstractRepository implements Or
         Optional.ofNullable(criteria.getRyhmatyyppi()).ifPresent(ryhmatyyppi -> {
             QOrganisaatio qRyhma = new QOrganisaatio("ryhmatyyppiSub");
             StringPath qRyhmatyyppi = Expressions.stringPath("ryhmatyyppi");
-            JPQLQuery<Organisaatio> subquery = JPAExpressions.select(qRyhma)
+            JPQLSubQuery<Organisaatio> subquery = JPAExpressions.select(qRyhma)
                     .from(qRyhma)
                     .join(qRyhma.ryhmatyypit, qRyhmatyyppi)
                     .where(qRyhmatyyppi.eq(ryhmatyyppi));
@@ -849,7 +849,7 @@ public class OrganisaatioRepositoryImpl extends AbstractRepository implements Or
         Optional.ofNullable(criteria.getKayttoryhma()).ifPresent(kayttoryhma -> {
             QOrganisaatio qRyhma = new QOrganisaatio("kayttoryhmaSub");
             StringPath qKayttoryhma = Expressions.stringPath("kayttoryhma");
-            JPQLQuery<Organisaatio> subquery = JPAExpressions.select(qRyhma)
+            JPQLSubQuery<Organisaatio> subquery = JPAExpressions.select(qRyhma)
                     .from(qRyhma)
                     .join(qRyhma.kayttoryhmat, qKayttoryhma)
                     .where(qKayttoryhma.eq(kayttoryhma));
