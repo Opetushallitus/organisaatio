@@ -15,8 +15,9 @@ WORKDIR /app/organisaatio-ui
 
 RUN source "$NVM_DIR/nvm.sh" --no-use \
   && nvm use \
-  && npm ci \
-  && npm run build
+  && corepack enable pnpm \
+  && pnpm ci \
+  && pnpm run build
 
 WORKDIR /app
 COPY ytj-client ./ytj-client
