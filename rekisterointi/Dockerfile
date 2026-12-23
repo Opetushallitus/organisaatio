@@ -18,8 +18,9 @@ COPY rekisterointi/ ./
 WORKDIR /app/rekisterointi-ui
 RUN source "$NVM_DIR/nvm.sh" --no-use \
     && nvm use \
-    && npm ci \
-    && npm run build
+    && corepack enable pnpm \
+  && pnpm ci \
+    && pnpm run build
 
 WORKDIR /app
 RUN mvn clean package -s codebuild-mvn-settings.xml -DskipTests
