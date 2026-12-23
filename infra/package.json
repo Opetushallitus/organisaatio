@@ -1,10 +1,11 @@
 {
+  "packageManager": "pnpm@12.29.0",
   "dependencies": {
     "@aws-sdk/client-iam": "3.1075.0",
     "@aws-sdk/client-sts": "3.1075.0",
     "@types/node": "24.13.6",
-    "aws-cdk": "2.1129.0",
-    "aws-cdk-lib": "2.261.0",
+    "aws-cdk": "2.1151.0",
+    "aws-cdk-lib": "2.279.0",
     "constructs": "10.6.0",
     "prettier": "3.9.4",
     "ts-node": "10.9.2",

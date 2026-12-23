@@ -33,6 +33,6 @@ varda-rekisterointi:
     oauth-password: dummy
 varda-rekisterointi.palvelukayttaja.client-id: dummy
 varda-rekisterointi.palvelukayttaja.client-secret: dummy
-otuva.jwt.issuer-uri: http://localhost:9000
+otuva.jwt.issuer-uri: http://localhost:9001
 
 viestinvalitys.baseurl: https://viestinvalitys.hahtuvaopintopolku.fi/lahetys

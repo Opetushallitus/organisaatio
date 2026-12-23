@@ -9,10 +9,11 @@ function main {
 
   cd "$repo"
   nvm use || nvm install -b && nvm use
+  corepack enable pnpm
 
   cd "$repo/organisaatio-ui"
-  npm ci --force
-  npm start
+  pnpm ci
+  pnpm start
 }
 
 main "$@"
