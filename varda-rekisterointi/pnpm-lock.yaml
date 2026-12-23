@@ -298,8 +298,8 @@ importers:
         specifier: 9.6.2
         version: 9.6.2(typescript@6.0.3)(webpack@5.114.1)
       tsx:
-        specifier: 4.23.0
-        version: 4.23.0
+        specifier: 4.23.16
+        version: 4.23.16
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -3179,8 +3179,8 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  tsx@4.23.0:
-    resolution: {integrity: sha512-eUdUIaCr963q2h5u3+QwvYp0+eqPvn+egeqZUm0hwERCqqx1E3kK5ehbGCvqSE5MQAULr67ww0cA3jKc3YkM1w==}
+  tsx@4.23.16:
+    resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -6624,7 +6624,7 @@ snapshots:
 
   tslib@2.9.1: {}
 
-  tsx@4.23.0:
+  tsx@4.23.16:
     dependencies:
       esbuild: 0.28.2
     optionalDependencies:
