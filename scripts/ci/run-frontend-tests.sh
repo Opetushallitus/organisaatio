@@ -6,20 +6,20 @@ source "${repo}/scripts/lib/common-functions.sh"
 
 function main {
   init_nodejs
-  install_npm_dependencies
+  install_pnpm_dependencies
 
   cd "${repo}/organisaatio-ui"
-  npm run lint
-  CI=true npm run test
-  npm run build
+  pnpm run lint
+  CI=true pnpm run test
+  pnpm run build
 }
 
-function install_npm_dependencies {
+function install_pnpm_dependencies {
   for bom_dir in "${repo}/playwright" \
                  "${repo}/organisaatio-ui" \
                  "${repo}/mock-api"; do
     cd ${bom_dir}
-    npm_ci_if_needed
+    pnpm_ci_if_needed
   done
 }
 
