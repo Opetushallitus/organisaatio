@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import ForkTsCheckerWebpackPlugin from 'fork-ts-checker-webpack-plugin';
+import MinimizerPlugin from 'minimizer-webpack-plugin';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,6 +18,15 @@ export default function () {
     return {
         stats: 'errors-warnings',
         mode: isEnvProduction ? 'production' : 'development',
+        optimization: {
+            // Webpack 5.114.2's default minifier emits invalid JavaScript for TanStack Table.
+            minimizer: [
+                new MinimizerPlugin({
+                    minify: MinimizerPlugin.terserMinify,
+                    minimizerOptions: { compress: { passes: 2 } },
+                }),
+            ],
+        },
         bail: isEnvProduction,
         devtool: isEnvProduction ? (shouldUseSourceMap ? 'source-map' : false) : 'cheap-module-source-map',
         devServer: {

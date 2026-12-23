@@ -1,4 +1,5 @@
 {
+    "packageManager": "pnpm@12.29.0",
   "devDependencies": {
     "@playwright/test": "1.61.1",
     "@types/node": "24.13.6",
@@ -7,8 +8,8 @@
     "xlsx": "0.18.5"
   },
   "scripts": {
-    "test:organisaatiot": "npx playwright test tests/organisaatiot/",
-    "test:osoitepalvelu": "npx playwright test tests/osoitteet/ --workers=1",
-    "test:varda-rekisterointi": "npx playwright test tests/varda-rekisterointi/"
+    "test:organisaatiot": "pnpm exec playwright test tests/organisaatiot/",
+    "test:osoitepalvelu": "pnpm exec playwright test tests/osoitteet/ --workers=1",
+    "test:varda-rekisterointi": "pnpm exec playwright test tests/varda-rekisterointi/"
   }
 }
