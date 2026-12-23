@@ -237,8 +237,8 @@ importers:
         specifier: ^5.1.1
         version: 5.1.1
       jotai:
-        specifier: 2.20.1
-        version: 2.20.1(@babel/core@8.1.9)(@babel/template@8.1.5)(@types/react@19.2.17)(react@19.2.7)
+        specifier: 2.20.3
+        version: 2.20.3(@babel/core@8.1.9)(@babel/template@8.1.5)(@types/react@19.2.17)(react@19.2.7)
       lexical:
         specifier: 0.46.0
         version: 0.46.0(typescript@6.0.3)
@@ -2648,8 +2648,8 @@ packages:
   joi@17.13.9:
     resolution: {integrity: sha512-llFCT2rVtfwgBCaIqxtjim+iHqrgss4ONiGSYiiGH9jnjWq90ppSRffqmqKvwpa8W+YfILyQV6XyGcegXX2T4g==}
 
-  jotai@2.20.1:
-    resolution: {integrity: sha512-dnuKfU/GLi8B28RRMjQ3AfoN7kfzP8o41+AX2FmITZqEMY8PHnjABq+VkEooomLwYaGjda+pgy0yFSjaHX/ZPg==}
+  jotai@2.20.3:
+    resolution: {integrity: sha512-N8L9FUbeGDP+0qNJw1FebOxt+5hk+jTOwUA2LlRE4C081jUcY6F1T/FSETp4DT2/INMtiSRZyNm2D+yZdzrSgA==}
     engines: {node: '>=12.20.0'}
     peerDependencies:
       '@babel/core': '>=7.0.0'
@@ -6380,7 +6380,7 @@ snapshots:
       '@sideway/formula': 3.0.1
       '@sideway/pinpoint': 2.0.0
 
-  jotai@2.20.1(@babel/core@8.1.9)(@babel/template@8.1.5)(@types/react@19.2.17)(react@19.2.7):
+  jotai@2.20.3(@babel/core@8.1.9)(@babel/template@8.1.5)(@types/react@19.2.17)(react@19.2.7):
     optionalDependencies:
       '@babel/core': 8.1.9
       '@babel/template': 8.1.5
