@@ -1,3 +1,5 @@
 saveExact: true
 engineStrict: true
 ignoreScripts: true
+minimumReleaseAgeExclude:
+  - webpack@5.114.2
